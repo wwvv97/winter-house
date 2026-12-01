@@ -1,0 +1,9 @@
+# build output
+site/
+
+# real content stays private: never commit
+calendar.yaml
+media/
+
+.venv/
+__pycache__/

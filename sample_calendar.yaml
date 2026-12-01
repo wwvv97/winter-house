@@ -1,0 +1,219 @@
+# SAMPLE content. It shows every door type so you can test the calendar.
+# Copy this to calendar.yaml (git-ignored), replace the content, and build with:
+#   python build.py --config calendar.yaml
+#
+# Door types and their fields (every door needs `day`, `type`, `title`):
+#   message  text, [image], [signature]
+#   photo    image, [text]
+#   video    [video] (mp4 path), [poster] (image path), [text]
+#   voucher  voucher (what it's for), [fine_print], [text]
+#   quiz     questions: [{q, options: [...], answer: <index from 0>}], [reward]
+#   riddle   riddle, answers: [accepted answers], [hint], [reward]
+#   scratch  prize, [text]
+#   memory   pairs: [emoji or short words], [reward]
+# Any door can add `image`. Image paths are relative to this file; "sample:<caption>"
+# draws a placeholder card instead.
+
+settings:
+  title: "Our Christmas House"
+  her_name: "My Love"
+  from_name: "Your husband"
+  year: 2026
+  engagement_date: 2024-12-24
+  wedding_date: 2025-12-26
+  sample: true            # shows the "sample content" banner and the reset link
+  lock_by_date: false     # MVP: every door opens. Turn on with real content!
+  music: null             # e.g. media/our-song.mp3 (null = built-in jingle)
+
+days:
+  - day: 1
+    type: message
+    title: "Welcome to our Christmas House"
+    text: |
+      Every day until our wedding anniversary, one little window in this house will open for you.
+      Some hold memories, some hold games, and some hold real surprises. Ready?
+    signature: "With all my love"
+
+  - day: 2
+    type: photo
+    title: "Where it all began"
+    image: "sample:Our first photo together"
+    text: "Do you remember what you were wearing? Because I do."
+
+  - day: 3
+    type: voucher
+    title: "A warm one"
+    voucher: "Hot chocolate date at our favourite café"
+    fine_print: "Valid any evening this week. Marshmallows mandatory."
+
+  - day: 4
+    type: quiz
+    title: "How well do you know us?"
+    questions:
+      - q: "Where was our first date?"
+        options: ["A cinema", "An Italian restaurant", "A park picnic"]
+        answer: 1
+      - q: "Who said 'I love you' first?"
+        options: ["You", "Me", "We said it at the same time"]
+        answer: 1
+      - q: "What's our song?"
+        options: ["Perfect", "All of Me", "Thinking Out Loud"]
+        answer: 0
+    reward: "Prize: you get to pick tonight's movie, no complaints from me."
+
+  - day: 5
+    type: message
+    title: "Remember when…"
+    text: |
+      …we got completely lost on that road trip and ended up finding the best little bakery in the world?
+      That's us: even our wrong turns turn out sweet.
+
+  - day: 6
+    type: scratch
+    title: "Scratch me!"
+    text: "Use your finger to scratch the gold."
+    prize: "A 30-minute massage, redeemable tonight"
+
+  - day: 7
+    type: photo
+    title: "Our first trip"
+    image: "sample:Weekend away, 2023"
+    text: "The view was nice. You were nicer."
+
+  - day: 8
+    type: riddle
+    title: "A little riddle"
+    riddle: "I have hands but cannot clap, a face but cannot smile, and I've counted every second we've been together. What am I?"
+    answers: ["clock", "a clock", "watch", "a watch"]
+    hint: "Tick tock…"
+    reward: "Look behind the clock in the living room 👀"
+
+  - day: 9
+    type: voucher
+    title: "Breakfast is served"
+    voucher: "Breakfast in bed this Saturday"
+    fine_print: "Includes pancakes and unlimited coffee refills."
+
+  - day: 10
+    type: memory
+    title: "Memory match"
+    pairs: ["💍", "🎄", "✈️", "🍕", "🐶", "❤️"]
+    reward: "You matched them all, just like we match. 💕"
+
+  - day: 11
+    type: message
+    title: "Things I love about you, part 1"
+    text: |
+      The way you laugh at your own jokes before finishing them.
+      How you always save me the last bite.
+      Your terrible singing in the car (don't stop).
+
+  - day: 12
+    type: video
+    title: "A little video"
+    text: "This door will hold a short video clip. For now it's a placeholder."
+
+  - day: 13
+    type: quiz
+    title: "Christmas edition"
+    questions:
+      - q: "What did we eat last Christmas Eve?"
+        options: ["Tamales", "Roast turkey", "Pizza"]
+        answer: 0
+      - q: "Which ornament did you choose first for our tree?"
+        options: ["A golden star", "A little reindeer", "A glass heart"]
+        answer: 2
+    reward: "Prize: tonight we decorate cookies together."
+
+  - day: 14
+    type: photo
+    title: "That sunset"
+    image: "sample:Golden hour, summer 2024"
+
+  - day: 15
+    type: scratch
+    title: "Lucky scratch"
+    prize: "Dinner at the restaurant of your choice"
+
+  - day: 16
+    type: voucher
+    title: "No chores day"
+    voucher: "One full day off chores, I'll do everything"
+    fine_print: "Yes, everything. Even the dishes."
+
+  - day: 17
+    type: riddle
+    title: "Treasure hunt"
+    riddle: "I'm cold inside but I keep your favourite treats. Open my door and look at the top shelf."
+    answers: ["fridge", "the fridge", "refrigerator", "freezer"]
+    hint: "Kitchen!"
+    reward: "Go check the top shelf of the fridge 🍫"
+
+  - day: 18
+    type: message
+    title: "Things I love about you, part 2"
+    text: |
+      How you make every place feel like home.
+      Your patience with me (especially before coffee).
+      The way you look at me when you think I'm not looking.
+
+  - day: 19
+    type: memory
+    title: "Memory match: travel edition"
+    pairs: ["🗼", "🏖️", "🏔️", "🚗", "📸", "🌮", "🎡", "☕"]
+    reward: "Where should we go next? You choose. 🌍"
+
+  - day: 20
+    type: photo
+    title: "Wedding day prep"
+    image: "sample:Getting ready, Dec 2025"
+    text: "I was so nervous. Then I saw you and everything was calm."
+
+  - day: 21
+    type: voucher
+    title: "Movie marathon"
+    voucher: "A cozy Christmas movie marathon, blankets included"
+
+  - day: 22
+    type: quiz
+    title: "The engagement quiz"
+    questions:
+      - q: "What time of day did I propose?"
+        options: ["Morning", "Sunset", "Midnight"]
+        answer: 1
+      - q: "What was the first thing you said?"
+        options: ["Yes!", "Are you serious?", "Oh my god"]
+        answer: 2
+    reward: "Only two more doors until our big day…"
+
+  - day: 23
+    type: message
+    title: "Almost there"
+    text: |
+      Tomorrow is a special day. Two years ago, I asked you the most important question of my life.
+      Get some sleep, there's a surprise waiting.
+
+  - day: 24
+    type: photo
+    title: "Two years engaged 💍"
+    image: "sample:The proposal, 24 Dec 2024"
+    text: |
+      Two years ago tonight you said yes, and I've been the luckiest person alive ever since.
+      Happy engagement anniversary.
+
+  - day: 25
+    type: scratch
+    title: "Merry Christmas!"
+    text: "Your Christmas present is hidden somewhere. Scratch to find out where."
+    prize: "Look under the tree, behind the big red box 🎁"
+
+  - day: 26
+    type: message
+    title: "One year married ❤️"
+    image: "sample:Our wedding day, 26 Dec 2025"
+    text: |
+      One year ago today, we said "I do".
+      Thank you for the laughs, the hugs, the patience and the adventure.
+      This is our first year of forever, and I'd choose you again every single day.
+      Happy anniversary, my love.
+    signature: "Forever yours"
