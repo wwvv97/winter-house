@@ -95,6 +95,7 @@ h1 {
   font-weight: 600;
   font-size: 0.95rem;
   color: #dfe6ff;
+  white-space: pre-line;
 }
 
 .sample-banner {

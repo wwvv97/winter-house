@@ -9,13 +9,13 @@ to site/, ready for GitHub Pages or a local preview server.
 """
 
 import argparse
+import hashlib
 import json
 import math
 import random
 import shutil
 import sys
 import textwrap
-from datetime import date
 from pathlib import Path
 
 import yaml
@@ -192,6 +192,16 @@ def copy_media(ref, config_dir, out_dir):
     return f"media/{dest.name}"
 
 
+def asset_version():
+    """Short hash of the static files, so browsers re-download them whenever they change."""
+    digest = hashlib.sha256()
+    for path in sorted(STATIC.rglob("*")):
+        if path.is_file():
+            digest.update(path.relative_to(STATIC).as_posix().encode())
+            digest.update(path.read_bytes())
+    return digest.hexdigest()[:10]
+
+
 def touch_icon(out):
     """180x180 Home Screen icon: a little red house with a gold star."""
     img = Image.new("RGB", (180, 180), "#0f1d3a")
@@ -246,7 +256,7 @@ def build(config_path, out_dir):
         doors={d["day"]: d for d in doors},
         areas=grid_areas(),
         payload=payload,
-        build_date=date.today().isoformat(),
+        asset_version=asset_version(),
     )
     (out_dir / "index.html").write_text(html, encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")

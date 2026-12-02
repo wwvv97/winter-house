@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/style.css?v={{ build_date }}">
+  <link rel="stylesheet" href="static/style.css?v={{ asset_version }}">
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -80,8 +80,8 @@
   <canvas id="confetti" aria-hidden="true"></canvas>
 
   <script type="application/json" id="calendar-data">{{ payload|safe }}</script>
-  <script src="static/effects.js?v={{ build_date }}"></script>
-  <script src="static/games.js?v={{ build_date }}"></script>
-  <script src="static/app.js?v={{ build_date }}"></script>
+  <script src="static/effects.js?v={{ asset_version }}"></script>
+  <script src="static/games.js?v={{ asset_version }}"></script>
+  <script src="static/app.js?v={{ asset_version }}"></script>
 </body>
 </html>

@@ -38,8 +38,8 @@
   function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
   const today = startOfDay(new Date());
 
-  // MVP: lock_by_date is false, so every door opens. The final version will
-  // encrypt each day's content instead of relying on this client-side check.
+  // Basic lock: a door opens at 00:00 on its day by the device's clock. The
+  // content is still in the page source; a stronger version would encrypt it.
   function isUnlocked(day) {
     if (!settings.lock_by_date) return true;
     return today >= new Date(settings.year, 11, day);
@@ -54,21 +54,25 @@
   function renderCountdown() {
     const target = document.getElementById("countdown");
     const year = settings.year;
+    // Every upcoming milestone gets its own line.
     const milestones = [];
     if (settings.engagement_date) {
       const years = year - Number(String(settings.engagement_date).slice(0, 4));
-      milestones.push({ date: new Date(year, 11, 24), label: `our ${ordinal(years)} engagement anniversary 💍` });
+      const label = `our ${ordinal(years)} engagement anniversary 💍`;
+      milestones.push({ date: new Date(year, 11, 24), label, today: `Today is ${label}` });
     }
+    milestones.push({ date: new Date(year, 11, 25), label: "Christmas 🎄", today: "Merry Christmas! 🎄" });
     if (settings.wedding_date) {
       const years = year - Number(String(settings.wedding_date).slice(0, 4));
-      milestones.push({ date: new Date(year, 11, 26), label: `our ${ordinal(years)} wedding anniversary ❤️` });
+      const label = `our ${ordinal(years)} wedding anniversary ❤️`;
+      milestones.push({ date: new Date(year, 11, 26), label, today: `Today is ${label}` });
     }
-    const next = milestones.find((m) => m.date >= today);
-    if (!next) { target.textContent = "Thank you for the best year of my life ❤️"; return; }
-    const days = Math.round((next.date - today) / 86400000);
-    target.textContent = days === 0
-      ? `Today is ${next.label}`
-      : `${days} ${days === 1 ? "day" : "days"} until ${next.label}`;
+    const lines = milestones.filter((m) => m.date >= today).map((m) => {
+      const days = Math.round((m.date - today) / 86400000);
+      if (days === 0) return m.today;
+      return `${days} ${days === 1 ? "day" : "days"} until ${m.label}`;
+    });
+    target.textContent = lines.length ? lines.join("\n") : "Thank you for the best year of my life ❤️";
   }
 
   /* ---------- house ---------- */
@@ -85,7 +89,8 @@
     const house = document.querySelector(".house");
     house.classList.add("no-anim");
     for (const button of doorButtons) {
-      if (store.has("opened", Number(button.dataset.day))) button.classList.add("is-open");
+      const day = Number(button.dataset.day);
+      if (store.has("opened", day) && isUnlocked(day)) button.classList.add("is-open");
     }
     requestAnimationFrame(() => requestAnimationFrame(() => house.classList.remove("no-anim")));
   }
@@ -233,6 +238,13 @@
       renderProgress();
       toast("All windows closed again.");
     });
+  }
+
+  // Hidden reset for previewing: open the page with ?reset to close every window again.
+  if (new URLSearchParams(location.search).has("reset")) {
+    store.clear();
+    history.replaceState(null, "", location.pathname);
+    toast("All windows closed again.");
   }
 
   window.Effects.startSnow(document.getElementById("snow"));
