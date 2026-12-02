@@ -146,6 +146,13 @@
   ];
   const BEAT = 0.38;
 
+  // iOS 17+: mark the page's sound as music, so the silent switch doesn't mute it.
+  function useMusicSession() {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch (e) { /* older browsers: nothing to do */ }
+  }
+
   /** Soft synthesized bells, so the MVP needs no audio file. */
   function createJingle() {
     let ctx = null;
@@ -181,11 +188,13 @@
     return {
       play() {
         // Must run inside a tap handler: iOS only allows audio started by the user.
+        if (timer) return;
+        useMusicSession();
         if (!ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           ctx = new AC();
           master = ctx.createGain();
-          master.gain.value = 0.16;
+          master.gain.value = 0.4;
           master.connect(ctx.destination);
         }
         ctx.resume();
@@ -207,7 +216,7 @@
     audio.preload = "none";
     audio.volume = 0.6;
     return {
-      play() { return audio.play(); },
+      play() { useMusicSession(); return audio.play(); },
       pause() { audio.pause(); },
     };
   }
