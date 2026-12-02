@@ -36,13 +36,14 @@
   /* ---------- dates ---------- */
 
   function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
-  const today = startOfDay(new Date());
+  // Read the clock every time: a Home Screen app can stay open across midnight.
+  function currentDay() { return startOfDay(new Date()); }
 
   // Basic lock: a door opens at 00:00 on its day by the device's clock. The
   // content is still in the page source; a stronger version would encrypt it.
   function isUnlocked(day) {
     if (!settings.lock_by_date) return true;
-    return today >= new Date(settings.year, 11, day);
+    return currentDay() >= new Date(settings.year, 11, day);
   }
 
   function ordinal(n) {
@@ -67,6 +68,7 @@
       const label = `our ${ordinal(years)} wedding anniversary ❤️`;
       milestones.push({ date: new Date(year, 11, 26), label, today: `Today is ${label}` });
     }
+    const today = currentDay();
     const lines = milestones.filter((m) => m.date >= today).map((m) => {
       const days = Math.round((m.date - today) / 86400000);
       if (days === 0) return m.today;
@@ -252,4 +254,6 @@
   markOpenedWithoutAnimation();
   renderCountdown();
   renderProgress();
+  // Coming back to the page (e.g. the next morning) refreshes the countdown.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) renderCountdown(); });
 })();
